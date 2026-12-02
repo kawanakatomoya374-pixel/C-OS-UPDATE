@@ -4,26 +4,25 @@ serial 1809129600
 issued 1809129600
 expires 1813017600
 keyset-epoch 1
-os version=4.1.0-r46 notes=Settings_scrolling_and_mouse_cursor_pictures,_ring3_window_bars,_lighter_GUI_and_GPU_Full_mode,_DRM/KMS_for_Linux_apps
-item name=Terminal version=13 path=/bin/Terminal.c-os sha256=20a4c087f26d179593a578ec4b6e353312c54681ab6ce5f4928b2c446ed70cb6 size=396768 file=Terminal-13.bin
-item name=Files version=13 path=/bin/files.c-os sha256=228553d5b4f72d4302f3e40442ea3657c94497216a2a287e93d246eb4d079e82 size=404872 file=Files-13.bin
-item name=Py2C version=11 path=/bin/Py2C.c-os sha256=e215890f8fd46b9af1d8924c4d0ff5b3f0cb0cfc21e529c4c2383a24ab255801 size=828672 file=Py2C-11.bin
-item name=TinyCC version=8 path=/bin/tcc.c-os sha256=67a5a7a504907136b87dda4d8d974312bb64c4345e0eff224f25085932de5f7f size=446816 file=TinyCC-8.bin
-item name=Archive version=9 path=/bin/cosarc.c-os sha256=10d4fab2fb39528fd42a199118c200d96a049212aa4a403042e2eef28ba6a15c size=131352 file=Archive-9.bin
-item name=Studio version=9 path=/bin/studio.c-os sha256=be31b612026b5282ae4ac5f0e672202626e1de02b38e9e22955ea1e564762e6c size=955952 file=Studio-9.bin
-item name=Music version=8 path=/bin/music.c-os sha256=c2262834e2593b737b2f16b2e3680343c6e98eee671cc03d0fbf733502aeca76 size=291424 file=Music-8.bin
-item name=Media version=9 path=/bin/Media.c-os sha256=6592c127131249b4ac6deb8c65c0c3e650b20b0a4f5300124917e5c4ee29547f size=6302264 file=Media-9.bin
-item name=Photo version=8 path=/bin/Photo.c-os sha256=037963a9b146034559843721e3a0fb3975d183514f516a3bdc15b4cf225d48ca size=197824 file=Photo-8.bin
-item name=Updater version=11 path=/bin/cosupdate.c-os sha256=dab4c49d0a12df2ee0ef2d92c2f507c6d50aba4f8334214dc8f227ff7863dd49 size=142304 file=Updater-11.bin
-item name=MessageServer version=8 path=/bin/CosMsgServer.c-os sha256=865a74c428684e7683af24f01bab25481bc5f9447611d2872b92c9a97192bb5a size=423968 file=MessageServer-8.bin
-item name=Py2CCli version=8 path=/bin/python-code-to-c.c-os sha256=4c5298386a3c0154dffe7d7708db39c852e0206308f4ed9247a1d819c8ad5bae size=934392 file=Py2CCli-8.bin
+os version=4.1.0-r47 notes=Yes/No_prompt_layer,_Linux_compat_fixes_for_Chrome,_virgl/GPU_fixes
+item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
+item name=Files version=14 path=/bin/files.c-os sha256=695a685ae03d46a7796bd7db3edf6a3fa57a69c7fccce4da6b60f5d9774da2d6 size=405024 file=Files-14.bin
+item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
+item name=TinyCC version=9 path=/bin/tcc.c-os sha256=28b08cf446595f4b9823c4304fb4cf3a260dafba4c3ca881e081268832e67dbe size=446976 file=TinyCC-9.bin
+item name=Archive version=10 path=/bin/cosarc.c-os sha256=f5145155da4a6bea17962b087efad14dee5eb762f6757b14eddd724a28a67540 size=131504 file=Archive-10.bin
+item name=Studio version=10 path=/bin/studio.c-os sha256=7f557b95b9507406ea05a8edfcd5271fe574435a77b3e3c517f75fa1133e6fab size=956104 file=Studio-10.bin
+item name=Music version=9 path=/bin/music.c-os sha256=f8c6bb8a69949c030c810e971c71cf3afdc8cd4bef86949b6041ecaca6c1e5e4 size=291576 file=Music-9.bin
+item name=Media version=10 path=/bin/Media.c-os sha256=339c1ec2c646c583a8b5e8e65237a52fbdc147042140a87a275f06b1500b8d3a size=6302416 file=Media-10.bin
+item name=Photo version=9 path=/bin/Photo.c-os sha256=3248a9c92e25c6d7aa9d3ce56f4504ab2154d4ae3b437811b88e675613effc99 size=197976 file=Photo-9.bin
+item name=Updater version=12 path=/bin/cosupdate.c-os sha256=810b9d0f03d5302f1e66d34244ca0cb7bb0a6716bb47660f58b446d4808aa9d5 size=142456 file=Updater-12.bin
+item name=MessageServer version=9 path=/bin/CosMsgServer.c-os sha256=29a592c024cdd627e9999ecb37a4540168b5e9c784cfe4a0a3cc32b793fcf72b size=424120 file=MessageServer-9.bin
+item name=Py2CCli version=9 path=/bin/python-code-to-c.c-os sha256=b27099d72254cb644c0327fe21f11e415a3038489d7990a938a25ebd07effbeb size=934544 file=Py2CCli-9.bin
 item name=LangJa version=1 path=/system/lang/ja.c-osll sha256=cf7fd95e8f4573e08ffb0bd2beceead9bf9d68001c5a05e26a7527b78089c5b6 size=83240 file=LangJa-1.bin
-item name=Sprint version=6 path=/bin/sprint.c-os sha256=594e249aa0150d2d0a3d978c6bcfa268a458678942fdf886726d25de10d01fc4 size=1448928 file=Sprint-6.bin
+item name=Sprint version=7 path=/bin/sprint.c-os sha256=ce8cdf7c3fa2c911ebcc0844adb3a9633928d01eac38cbf414d69b170f756c6b size=1449080 file=Sprint-7.bin
 item name=CosApps version=5 path=/apps/cosapps/CosApps.sp sha256=0f46025e349b295d120856b789070152149f2053397a3728b1bad906fe93d9dc size=15015 file=CosApps-5.bin
 item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
-item name=LinuxInstall version=9 path=/apps/linux/LinuxInstall.c-os sha256=ca7e69d10be2e4a32054e7b4293e05f558d4bd796768b9bc42c15f07ddaa098a size=129592 file=LinuxInstall-9.bin
-kernel serial=1795558847 sha256=253638feb660ff365a775c6800914a89a3705aaa8f1da221de9f80d5e0e9ea20 size=39302025 parts=5 file=Kernel-1795558847 label=4.1.0-r46
+item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
+kernel serial=1796206785 sha256=f4d5702c838aba69c6cb76f026637c74a3369c3039572c17b9de37b492a3801c size=40186387 parts=5 file=Kernel-1796206785 label=r47
 --SIG--
-333128aceabc3f33d8610640d70d0f3bb9f1557b0a5498db049d2937cf6033f6e1252e4b28e9f80feaaab8f680cba0ac6ca1fa71ceebda8c3812e2a168f48559
---SIG2-- u1 18a540420451a3ac4fe2e969b21148e16231ea8aa69a257f0e5dfb2cc0362911613dbbceb6be2d6459fe2c238e12f1e692f19bb7e08070a802f5ca8b7cfddca5
---SIG2-- u2 3f7a80cd2ad9cdff97b215ade573a5fc44c818da1942a03923dbd257d32e39be1928756a33791d63f35020c68aff2a0a62907ffd85aa4ffd5267e498232dbc6d
+67c42e7055a125ff5a88a780ece016a5f8f5c8d89c1a3615766acafba2110076c6102be31bf02def6cf98cf8d00e25fc845eefae03ac5c936c9952f4fe7d526a
+--SIG2-- u1 eeb7a3f7740b8a6db0509730812d465d72beddc561fc3e26db26643b60d1e53a5689d5d3a6327339fd2efff9a064f370c326016ed05236b4ffe3a7d22600b785
