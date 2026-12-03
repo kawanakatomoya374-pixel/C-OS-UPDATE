@@ -4,7 +4,7 @@ serial 1803859200
 issued 1803859200
 expires 1807747200
 keyset-epoch 1
-os version=4.1.0-r47 notes=Yes/No_prompt_layer,_Linux_compat_fixes_for_Chrome,_virgl/GPU_fixes
+os version=4.1.0-r48 notes=Chrome_sandbox_on_(uid_1000),_Linux_compat_fixes_(pipes/sockets/setuid/caps/chroot),_virgl/GPU_fixes
 item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
 item name=Files version=14 path=/bin/files.c-os sha256=695a685ae03d46a7796bd7db3edf6a3fa57a69c7fccce4da6b60f5d9774da2d6 size=405024 file=Files-14.bin
 item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
@@ -22,8 +22,7 @@ item name=Sprint version=7 path=/bin/sprint.c-os sha256=ce8cdf7c3fa2c911ebcc0844
 item name=CosApps version=5 path=/apps/cosapps/CosApps.sp sha256=0f46025e349b295d120856b789070152149f2053397a3728b1bad906fe93d9dc size=15015 file=CosApps-5.bin
 item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
 item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
-kernel serial=1796206785 sha256=f4d5702c838aba69c6cb76f026637c74a3369c3039572c17b9de37b492a3801c size=40186387 parts=5 file=Kernel-1796206785 label=r47
+kernel serial=1796332523 sha256=a386e58cb1bb8a0787d174b30df4a115dc1c90884b71670352140422e3b6ed67 size=40192904 parts=5 file=Kernel-1796332523 label=4.1.0-r48
 --SIG--
-f2d6610ca27ad0fbc4122b946658a3c01fdbca3da464ca23edd6ed75eb5e845dedf2f00a17e8c98e68ae69596e3c14625fc34cc48e320f8e2efa41e3ded32d26
---SIG2-- u1 550979d704dd2041e2f08b82934f76bcf9dabf3b9a17e966dea43aa3537386628deefadd81bd250186f4403fb1d74f777f255dad4d3da7feb649a7ea4a3162ec
---SIG2-- u2 463be0930f8e5590780a1f1916eca2c77618aaed3958922f5a1b3e05c03a4f572baaf74fdc1b994ebda2191980784721f6b6f736b91d45d15f140a2c38a99d0d
+041ef2f6fb96e2fdd2c76a868f83e526abda5be14b9743503e414dede3c60d52d64a36a6ee6edbb2ab1301aee91033e2b690f79927cf30489dad986c0dcad064
+--SIG2-- u1 61dff72c6f40ae906907d5525e006421cc5900339bb25dd48ed24228ea7742cad8d35e58e219da65f56cf886ad723941186ce95d47d51e50f91318c6f6f1e994

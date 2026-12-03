@@ -4,7 +4,7 @@ serial 1806537600
 issued 1806537600
 expires 1810425600
 keyset-epoch 1
-os version=4.1.0-r47 notes=Yes/No_prompt_layer,_Linux_compat_fixes_for_Chrome,_virgl/GPU_fixes
+os version=4.1.0-r48 notes=Chrome_sandbox_on_(uid_1000),_Linux_compat_fixes_(pipes/sockets/setuid/caps/chroot),_virgl/GPU_fixes
 item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
 item name=Files version=14 path=/bin/files.c-os sha256=695a685ae03d46a7796bd7db3edf6a3fa57a69c7fccce4da6b60f5d9774da2d6 size=405024 file=Files-14.bin
 item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
@@ -22,8 +22,7 @@ item name=Sprint version=7 path=/bin/sprint.c-os sha256=ce8cdf7c3fa2c911ebcc0844
 item name=CosApps version=5 path=/apps/cosapps/CosApps.sp sha256=0f46025e349b295d120856b789070152149f2053397a3728b1bad906fe93d9dc size=15015 file=CosApps-5.bin
 item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
 item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
-kernel serial=1796206785 sha256=f4d5702c838aba69c6cb76f026637c74a3369c3039572c17b9de37b492a3801c size=40186387 parts=5 file=Kernel-1796206785 label=r47
+kernel serial=1796332523 sha256=a386e58cb1bb8a0787d174b30df4a115dc1c90884b71670352140422e3b6ed67 size=40192904 parts=5 file=Kernel-1796332523 label=4.1.0-r48
 --SIG--
-30cb3fc6aa6280474755e81a915fba091bbfcc10b31015c9e0af5c7f7824c7895a5b1a5844919a9a8d8c6989c9ee0c66838e28983bf120addedaf581ecfdbda3
---SIG2-- u1 8dfb0187bae607d9abc13bee41567db4e5593b3db59b48460a141c6a7a3fc98ce023e0da562c8ff10fb9f7b35ae2c342ef705eb0c3ba0e149ef1a83b9803fb57
---SIG2-- u2 5397c5f42eda51af77f98b203f1b44c440e68db487f55db7d4a0611e78597856e6a7e1a22c487a35cf2bb94e2d14efc77dd5ffb94c654ea0596a8a8ad13a1a68
+15a5b9b681151f9f20e937a6deb556c5451b580caac10e7de1b5357c5115f36564463f2eda2b8140bdeb15c7365aa7901886b6a0c7b52b612a3cf9a1f8279b3f
+--SIG2-- u1 e6c0c5767385a444b4a6be13bce206746818520c9ffc1d3c08989712998c4e52b4c59029bfc0d7e73ae0c9ba2427e9d442cc94222423debad18e9d05ff317723
