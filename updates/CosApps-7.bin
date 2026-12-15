@@ -177,6 +177,7 @@ let icon_i = 0
 let install_id = ""
 let stale = ""
 let busy = false
+let removing = false   # the installer is running with --remove (it deletes every file of the pack, also those below /linux)
 let col = nil           # the list column (made below)
 # The list column has a fixed size (auto = false: the rows span the window's width), and a scroll view only scrolls when its content is taller than the view:
 # the column's height is therefore worked out here from its visible rows (without this the column was as high as the view and the list never scrolled).
@@ -276,12 +277,35 @@ func start_install_inner(a):
     refresh_all()
 
 func do_remove(a):
-    let sc = "/desktop/" .. a.title .. ".app"
-    if exists(sc):
-        fs.remove(sc)
-    rm_tree("/apps/" .. a.id)
-    refresh_row(a)
-    set_status(a.title .. tr(" was removed.", " を削除しました。"))
+    if busy:
+        return
+    # the installer knows every file a pack put on the disk (files.lst), also those below /linux: it does the removal. Without it (not installed yet) the folder is deleted here.
+    stale = ""
+    try:
+        fs.remove("/system/linuxpack/progress.txt")
+    catch e1:
+        let ignored = 1
+    try:
+        if exists("/system/linuxpack"):
+            fs.write_file("/system/linuxpack/progress.txt", "running 0 0 0 0 removing\n")
+    catch e2:
+        let ignored2 = 1
+    let pid = -1
+    if exists(INSTALLER):
+        pid = _cos.spawn(INSTALLER, ["--remove", a.id, a.title])
+    if pid <= 0:
+        let sc = "/desktop/" .. a.title .. ".app"
+        if exists(sc):
+            fs.remove(sc)
+        rm_tree("/apps/" .. a.id)
+        refresh_row(a)
+        set_status(a.title .. tr(" was removed.", " を削除しました。"))
+        return
+    busy = true
+    removing = true
+    install_id = a.id
+    set_status(tr("Removing ", "削除中: ") .. a.title .. "...")
+    refresh_all()
 
 # the warnings before a removal (0..3, Settings > Removing apps): each one is a dialog, the last "Yes" removes
 func ask(a, step, total):
@@ -398,6 +422,12 @@ func step_install():
                 a = x
         refresh_all()
         let why = join_rest(f)
+        if removing:
+            removing = false
+            let left = installed_version(a) != nil
+            set_status(a.title .. (tr(" was removed.", " を削除しました。") if f[0] == "done" and not left else tr(" could not be removed completely: ", " を完全には削除できませんでした: ") .. why))
+            relayout_list()
+            return
         set_status(a.title .. tr(" is installed. Its icon is on the desktop.", " をインストールしました。アイコンはデスクトップにあります。") if f[0] == "done" else tr("Stopped: ", "中断しました: ") .. why)
         relayout_list()
 

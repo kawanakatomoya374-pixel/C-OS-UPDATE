@@ -4,7 +4,7 @@ serial 1801440000
 issued 1801440000
 expires 1805328000
 keyset-epoch 1
-os version=4.1.1-r51 notes=Store_apps_update_themselves_(auto_update_switch),_Local_AI_Thinking_setting_and_new_models_(Granite_4.0_H_Tiny,_Spark-X2.6)
+os version=4.1.1-r52 notes=Store:_search_works,_apps_are_removed_completely;_installer_fix;_text_input_in_Sprint_windows_fixed;_Launcher_Firefox_button
 item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
 item name=Files version=15 path=/bin/files.c-os sha256=58a7a60701f0c2ac81e3a13b52ff19450fb1b4ee1bf17ebaf7cfa40f3ca68fbc size=409352 file=Files-15.bin
 item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
@@ -18,16 +18,15 @@ item name=Updater version=13 path=/bin/cosupdate.c-os sha256=5f0b48e6a5e2c0de978
 item name=MessageServer version=9 path=/bin/CosMsgServer.c-os sha256=29a592c024cdd627e9999ecb37a4540168b5e9c784cfe4a0a3cc32b793fcf72b size=424120 file=MessageServer-9.bin
 item name=Py2CCli version=9 path=/bin/python-code-to-c.c-os sha256=b27099d72254cb644c0327fe21f11e415a3038489d7990a938a25ebd07effbeb size=934544 file=Py2CCli-9.bin
 item name=LangJa version=1 path=/system/lang/ja.c-osll sha256=cf7fd95e8f4573e08ffb0bd2beceead9bf9d68001c5a05e26a7527b78089c5b6 size=83240 file=LangJa-1.bin
-item name=CosApps version=6 path=/apps/cosapps/CosApps.sp sha256=004606b492f70d63ff2453ad9e15144eb80ba10dc917dd3de20dc1f0c3feab87 size=16106 file=CosApps-6.bin
+item name=CosApps version=7 path=/apps/cosapps/CosApps.sp sha256=81c757fe1a9fef909df60187841ccb41848069e219fd4aaaf2cf520b6d1a70b4 size=17406 file=CosApps-7.bin
 item name=CosAppsAuto version=1 path=/apps/cosapps/CosAppsAuto.sp sha256=8e7eb050ed563ab44fdd9a78b7d073f1c6a41615f154cf48e2d3911a846856de size=4777 file=CosAppsAuto-1.bin
-item name=Sprint version=8 path=/bin/sprint.c-os sha256=daeda0310da3d2a9350761e6bebd096e49b9b2131127e5a919db80cc920471b2 size=1235800 file=Sprint-8.bin
-item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
-item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
+item name=Sprint version=9 path=/bin/sprint.c-os sha256=6582be1aa2893e1f6f2663b2ae56081780b7b27d367cbce3dd3ec43d153688cc size=1235800 file=Sprint-9.bin
+item name=Launcher version=2 path=/apps/launcher/Launcher.sp sha256=98fd13e0fefdd4b2760eab02535176b8791cc520512f86aa4c63b2a66a92d37a size=13470 file=Launcher-2.bin
+item name=LinuxInstall version=11 path=/apps/linux/LinuxInstall.c-os sha256=80a593ee146a54ac3ebd46d0e1b9ff2985e58f721b2ad13f184ee3c4478d2c5d size=129936 file=LinuxInstall-11.bin
 item name=LocalAI version=2 path=/apps/localai/LocalAI.c-os sha256=f08fc3fa759a01d6eb202f1b7a61b0fcdf740a0851701070c672035ca0cce788 size=210696 file=LocalAI-2.bin
 item name=LocalAIRuntime1 version=1 path=/apps/localai/runtime/part1 sha256=236d61fbd403ecbbcf44600f1539128e28d27d449aa9012f8abd5e5da041f163 size=9437184 file=LocalAIRuntime1-1.bin
 item name=LocalAIRuntime2 version=1 path=/apps/localai/runtime/part2 sha256=2ece826c5ad3b8f5ae352272cad9f073d2b8bd81674e165d208be41f78c92dc3 size=8667933 file=LocalAIRuntime2-1.bin
-kernel serial=1797258374 sha256=60fac1132ec9b81169bb82803e80453aab89762f768f014c2a860b19ea118797 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
+kernel serial=1797258374 sha256=b8abaa9b240b612f0b4d79d7926869261891d0ff354378a344cac6bc784ba2bc size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
 --SIG--
-f29b2b718eb60d6b0021fb88df31677142aa7fdce9aebb51cb72125ee63143295e569087d457bd08f1b29ba070bb22757e2350fdeceae3f3fd50c3d04a03098c
---SIG2-- u1 3ffba5964f704fa3b67b66e37752d5b0ca025c1c10faf62e579361cf5e61322b1199e6f90ed4e11a770d060bfcdeed4d8c9bcecb2c0517a04ec86e8e909ee166
---SIG2-- u2 5faa4d6a0e293c01e6b34bc9c12aacb0ccafc22f68edb7cbe3ceaef44dd0a381a4953c0620e99cac96820eac54b2bc702334bc34523dbe516c8b76aa04304052
+030edf44308e4b72af4c827874f9e7b5f51b432d2e887fbe4a772b59c995d7a7b034c9a3e1f95074ba2ff0d236a6cbc2225bdbf6980032876670729e2af39561
+--SIG2-- u1 ebc879cd93fa838ee604ddf162272be2d63e2788809aebdea45aba28d59e79af1b3b9f3b1e36c76bbd4ebc262528753ee34540fcccb6b55d4b894f9db78b9893

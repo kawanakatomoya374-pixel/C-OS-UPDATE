@@ -159,6 +159,8 @@ func show_version(i):
 let fx_status = nil
 let fx_bar = nil
 let fx_btn = nil
+let fx_stale = ""
+let fx_pid = 0
 
 func refresh_fx():
     if installing:
@@ -180,11 +182,25 @@ func fx_press():
     if not exists(INSTALLER):
         say(tr("The installer is missing.", "インストーラーがありません。"))
         return
-    if exists("/system/linuxpack"):
-        fs.write_file("/system/linuxpack/progress.txt", "running 0 0 0 0 starting\n")
-    if _cos.spawn(INSTALLER, []) > 0:
+    # the progress file of an earlier run (it may say "done"/"error", and overwriting a file can fail with an I/O error on some disks): delete it first, never let a failure stop the button, and ignore what is left over until the installer changes it
+    fx_stale = ""
+    if exists("/system/linuxpack/progress.txt"):
+        fx_stale = fs.read_file("/system/linuxpack/progress.txt")
+    try:
+        if exists("/system/linuxpack/progress.txt"):
+            fs.remove("/system/linuxpack/progress.txt")
+        if exists("/system/linuxpack"):
+            fs.write_file("/system/linuxpack/progress.txt", "running 0 0 0 0 starting\n")
+            fx_stale = ""
+    catch e:
+        let ignored = 1
+    let ip = _cos.spawn(INSTALLER, [])
+    if ip > 0:
+        fx_pid = ip
         installing = true
         refresh_fx()
+    else:
+        say(tr("Could not start the installer.", "インストーラーを起動できません。"))
 
 func step_install():
     if not installing:
@@ -192,8 +208,18 @@ func step_install():
     let t = ""
     if exists("/system/linuxpack/progress.txt"):
         t = fs.read_file("/system/linuxpack/progress.txt")
+    if fx_stale != "" and t == fx_stale:
+        if fx_pid > 0 and not _cos.running(fx_pid):      # the installer ended without writing anything new
+            installing = false
+            fx_status.set_text(tr("Stopped. Press Install to try again.", "中断しました。もう一度押してください。"))
+            refresh_fx()
+        return
     let f = t.trim().split(" ")
     if len(f) < 5:
+        if fx_pid > 0 and not _cos.running(fx_pid) and t == "":
+            installing = false
+            fx_status.set_text(tr("The installer stopped. Press Install to try again.", "インストーラーが止まりました。もう一度押してください。"))
+            refresh_fx()
         return
     let bytes = to_int(f[4])
     let pct = to_int(f[3]) * 100 // bytes if bytes > 0 else 0
