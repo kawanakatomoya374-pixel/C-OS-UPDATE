@@ -4,7 +4,7 @@ serial 1809129600
 issued 1809129600
 expires 1813017600
 keyset-epoch 1
-os version=4.1.1-r49 notes=C-OS_4.1.1,_Sprint_updated,_Local_AI_app,_Linux_compat_and_GL_fixes
+os version=4.1.1-r50 notes=Local_AI_runtime_delivered_by_update_(offline_install),_Local_AI_app_update
 item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
 item name=Files version=15 path=/bin/files.c-os sha256=58a7a60701f0c2ac81e3a13b52ff19450fb1b4ee1bf17ebaf7cfa40f3ca68fbc size=409352 file=Files-15.bin
 item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
@@ -22,8 +22,11 @@ item name=Sprint version=8 path=/bin/sprint.c-os sha256=daeda0310da3d2a9350761e6
 item name=CosApps version=5 path=/apps/cosapps/CosApps.sp sha256=0f46025e349b295d120856b789070152149f2053397a3728b1bad906fe93d9dc size=15015 file=CosApps-5.bin
 item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
 item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
-kernel serial=1797258374 sha256=c716019c690549299a0df829c7a319ae984e4d759b64dc0b506572db05d42d94 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
+item name=LocalAI version=1 path=/apps/localai/LocalAI.c-os sha256=64f694e4224039ad23f1e72fee8ece38de1d73e8e98439b712abcb106100f1e9 size=210592 file=LocalAI-1.bin
+item name=LocalAIRuntime1 version=1 path=/apps/localai/runtime/part1 sha256=236d61fbd403ecbbcf44600f1539128e28d27d449aa9012f8abd5e5da041f163 size=9437184 file=LocalAIRuntime1-1.bin
+item name=LocalAIRuntime2 version=1 path=/apps/localai/runtime/part2 sha256=2ece826c5ad3b8f5ae352272cad9f073d2b8bd81674e165d208be41f78c92dc3 size=8667933 file=LocalAIRuntime2-1.bin
+kernel serial=1797258374 sha256=0fbeec7ae339dd3f46e3b206fbc9ae53e543babfbe5f4a6fcfa16c11a653e987 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
 --SIG--
-7c30e6eef180c9a7be1990171d9eed10f4dcb4fb0256599ea9cc56821db187e563e90c9245ae2e699ace42fa6634603d6f3e2e881851e30275b24c4de4221654
---SIG2-- u1 e61de426adb3f00c1f7dd3e27a76f9378e45de2bc5d8c7aeb77d3b16dcdbbd7bea1cca56a157a99d7537b6f0c01849f52a87141234121e9fe99888ad9949af49
---SIG2-- u2 943152cff140c24816d966e269f610dfe2b1c9976d9da62c925e500cc6668fd117309c60febdd0dfbd3c344e8f815b4b2f981b28d34865d52d575087eac1519d
+c6cd8a1571e36adb4afe2a5e09583b992c859ea9af9a151e147c6aad4d7ec779b64e81c685bf5f04008585c9cb8891f336506d0a861ff68aac9805077b198c9e
+--SIG2-- u1 e14905e3032ed75e820c148789b43639fb1af1ee62e7ccc1ede9d491841e301a37ce8b22f865dfd9b83f9dcbe6e7e972674a4a9c2e9d235f09f711cfbd6fba27
+--SIG2-- u2 9cc047e84ed473f4dc67c4d9ff9d286cd0002d1e443aa6896c8406190b51de1149a8cf614bf970d50ae21d97eb398166291c69c9b4b7bb44026e689500e658df
