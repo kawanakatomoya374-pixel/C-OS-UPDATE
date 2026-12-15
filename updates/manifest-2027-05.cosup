@@ -4,7 +4,7 @@ serial 1809129600
 issued 1809129600
 expires 1813017600
 keyset-epoch 1
-os version=4.1.1-r50 notes=Local_AI_runtime_delivered_by_update_(offline_install),_Local_AI_app_update
+os version=4.1.1-r51 notes=Store_apps_update_themselves_(auto_update_switch),_Local_AI_Thinking_setting_and_new_models_(Granite_4.0_H_Tiny,_Spark-X2.6)
 item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
 item name=Files version=15 path=/bin/files.c-os sha256=58a7a60701f0c2ac81e3a13b52ff19450fb1b4ee1bf17ebaf7cfa40f3ca68fbc size=409352 file=Files-15.bin
 item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
@@ -14,19 +14,19 @@ item name=Studio version=11 path=/bin/studio.c-os sha256=66defbeb2a79ced917feef3
 item name=Music version=9 path=/bin/music.c-os sha256=f8c6bb8a69949c030c810e971c71cf3afdc8cd4bef86949b6041ecaca6c1e5e4 size=291576 file=Music-9.bin
 item name=Media version=10 path=/bin/Media.c-os sha256=339c1ec2c646c583a8b5e8e65237a52fbdc147042140a87a275f06b1500b8d3a size=6302416 file=Media-10.bin
 item name=Photo version=9 path=/bin/Photo.c-os sha256=3248a9c92e25c6d7aa9d3ce56f4504ab2154d4ae3b437811b88e675613effc99 size=197976 file=Photo-9.bin
-item name=Updater version=12 path=/bin/cosupdate.c-os sha256=810b9d0f03d5302f1e66d34244ca0cb7bb0a6716bb47660f58b446d4808aa9d5 size=142456 file=Updater-12.bin
+item name=Updater version=13 path=/bin/cosupdate.c-os sha256=5f0b48e6a5e2c0de9785a9eaa00a70e1051f02adb4e6ad9f9e6162e637d0ee6a size=142456 file=Updater-13.bin
 item name=MessageServer version=9 path=/bin/CosMsgServer.c-os sha256=29a592c024cdd627e9999ecb37a4540168b5e9c784cfe4a0a3cc32b793fcf72b size=424120 file=MessageServer-9.bin
 item name=Py2CCli version=9 path=/bin/python-code-to-c.c-os sha256=b27099d72254cb644c0327fe21f11e415a3038489d7990a938a25ebd07effbeb size=934544 file=Py2CCli-9.bin
 item name=LangJa version=1 path=/system/lang/ja.c-osll sha256=cf7fd95e8f4573e08ffb0bd2beceead9bf9d68001c5a05e26a7527b78089c5b6 size=83240 file=LangJa-1.bin
+item name=CosApps version=6 path=/apps/cosapps/CosApps.sp sha256=004606b492f70d63ff2453ad9e15144eb80ba10dc917dd3de20dc1f0c3feab87 size=16106 file=CosApps-6.bin
+item name=CosAppsAuto version=1 path=/apps/cosapps/CosAppsAuto.sp sha256=8e7eb050ed563ab44fdd9a78b7d073f1c6a41615f154cf48e2d3911a846856de size=4777 file=CosAppsAuto-1.bin
 item name=Sprint version=8 path=/bin/sprint.c-os sha256=daeda0310da3d2a9350761e6bebd096e49b9b2131127e5a919db80cc920471b2 size=1235800 file=Sprint-8.bin
-item name=CosApps version=5 path=/apps/cosapps/CosApps.sp sha256=0f46025e349b295d120856b789070152149f2053397a3728b1bad906fe93d9dc size=15015 file=CosApps-5.bin
 item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
 item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
-item name=LocalAI version=1 path=/apps/localai/LocalAI.c-os sha256=64f694e4224039ad23f1e72fee8ece38de1d73e8e98439b712abcb106100f1e9 size=210592 file=LocalAI-1.bin
+item name=LocalAI version=2 path=/apps/localai/LocalAI.c-os sha256=f08fc3fa759a01d6eb202f1b7a61b0fcdf740a0851701070c672035ca0cce788 size=210696 file=LocalAI-2.bin
 item name=LocalAIRuntime1 version=1 path=/apps/localai/runtime/part1 sha256=236d61fbd403ecbbcf44600f1539128e28d27d449aa9012f8abd5e5da041f163 size=9437184 file=LocalAIRuntime1-1.bin
 item name=LocalAIRuntime2 version=1 path=/apps/localai/runtime/part2 sha256=2ece826c5ad3b8f5ae352272cad9f073d2b8bd81674e165d208be41f78c92dc3 size=8667933 file=LocalAIRuntime2-1.bin
-kernel serial=1797258374 sha256=0fbeec7ae339dd3f46e3b206fbc9ae53e543babfbe5f4a6fcfa16c11a653e987 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
+kernel serial=1797258374 sha256=60fac1132ec9b81169bb82803e80453aab89762f768f014c2a860b19ea118797 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
 --SIG--
-c6cd8a1571e36adb4afe2a5e09583b992c859ea9af9a151e147c6aad4d7ec779b64e81c685bf5f04008585c9cb8891f336506d0a861ff68aac9805077b198c9e
---SIG2-- u1 e14905e3032ed75e820c148789b43639fb1af1ee62e7ccc1ede9d491841e301a37ce8b22f865dfd9b83f9dcbe6e7e972674a4a9c2e9d235f09f711cfbd6fba27
---SIG2-- u2 9cc047e84ed473f4dc67c4d9ff9d286cd0002d1e443aa6896c8406190b51de1149a8cf614bf970d50ae21d97eb398166291c69c9b4b7bb44026e689500e658df
+a8b4e664cf89cd4b7b263e61367818d10eaaf51d88798d2a535e83c91f3fb510e457b4eb28588871ad811769f2bb75d25aeb38ec47550de7e8bdf729a0911951
+--SIG2-- u1 3d87ccd9f889f10299c58a79f42174de123d81aa346ad88997505042049e92655ea8dfaf9861c954b1a4f003fe66812ea214ca66de848c4f0f0017d5aa3e870f

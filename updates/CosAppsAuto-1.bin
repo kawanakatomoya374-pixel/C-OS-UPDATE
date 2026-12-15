@@ -1,0 +1,161 @@
+# C-OS Apps auto-update (headless). Started by `cosupdate poll`; updates only apps that are already installed, never the OS.
+#   sprint run --allow-ffi --allow-read=/apps --allow-read=/system --allow-write=/system CosAppsAuto.sp
+# Off switch: /system/apps/autoupdate.txt containing "off". Log: /system/apps/autoupdate.log
+import fs
+import _cos
+import time
+
+const BASE_DEFAULT = "https://kawanakatomoya374-pixel.github.io/C-OS-APPS/apps/"
+const INSTALLER = "/apps/linux/LinuxInstall.c-os"
+const PROG = "/system/linuxpack/progress.txt"
+const LOCK = "/system/apps/autoupdate.lock"
+const LOG = "/system/apps/autoupdate.log"
+
+func exists(path):
+    try:
+        return fs.exists(path)
+    catch e:
+        return false
+
+func read_text(path):
+    if exists(path):
+        return fs.read_file(path)
+    return nil
+
+func log(msg):
+    print("[cosapps-auto] " .. msg)
+    try:
+        let old = read_text(LOG)
+        if old == nil:
+            old = ""
+        if len(old) > 60000:
+            old = old.slice(len(old) - 30000)
+        if exists(LOG):
+            fs.remove(LOG)
+        fs.write_file(LOG, old .. to_string(to_int(time.now())) .. " " .. msg .. "\n")
+    catch e:
+        print("[cosapps-auto] log write failed: " .. to_string(e))
+
+func base_url():
+    let u = BASE_DEFAULT
+    let t = read_text("/system/apps/url.txt")
+    if t != nil and t.starts_with("http"):
+        u = t.split("\n")[0].trim()
+    if not u.ends_with("/"):
+        u = u .. "/"
+    return u
+
+func parse_catalog(body):
+    let out = []
+    for line in body.split("\n"):
+        if not line.starts_with("app "):
+            continue
+        let a = {id: "", version: ""}
+        for tok in line.slice(4).split(" "):
+            let eq = tok.find("=")
+            if eq < 0:
+                continue
+            let k = tok.slice(0, eq)
+            if k == "id" or k == "version":
+                a[k] = tok.slice(eq + 1)
+        if a.id != "":
+            out.append(a)
+    return out
+
+func installed_version(id):
+    let t = read_text("/apps/" .. id .. "/pack.txt")
+    if t == nil:
+        return nil
+    for l in t.split("\n"):
+        if l.starts_with("version "):
+            return l.slice(8)
+    return ""
+
+func fetch(url, seconds):
+    let job = _cos.http_start(url)
+    if job < 0:
+        return nil
+    let n = 0
+    while n < seconds * 4:
+        let p = _cos.http_poll(job)
+        if p < 0:
+            return nil
+        if p > 0:
+            return _cos.http_text(job)
+        time.sleep(0.25)
+        n += 1
+    return nil
+
+# waits until the installer process has ended (up to 30 minutes)
+func wait_install(pid):
+    let n = 0
+    while n < 1800 * 2:
+        time.sleep(0.5)
+        n += 1
+        if not _cos.running(pid):
+            return true
+    return false
+
+func main():
+    let flag = read_text("/system/apps/autoupdate.txt")
+    if flag != nil and flag.trim() == "off":
+        return
+    if not exists("/system/apps"):
+        fs.make_dir("/system/apps")
+    # a lock younger than 40 minutes means another run is active
+    let lk = read_text(LOCK)
+    if lk != nil and len(lk.trim()) > 0:
+        if to_int(time.now()) - to_int(lk.trim()) < 2400:
+            return
+    let prog = read_text(PROG)
+    if prog != nil and prog.starts_with("running"):
+        return
+    fs.write_file(LOCK, to_string(to_int(time.now())))
+    let base = base_url()
+    let text = fetch(base .. "catalog.manifest?t=" .. to_string(to_int(time.now())), 60)
+    if text == nil:
+        log("catalog: no network")
+        fs.remove(LOCK)
+        return
+    let body = _cos.catalog_verify(text)
+    if body == nil:
+        log("catalog: signature mismatch, nothing updated")
+        fs.remove(LOCK)
+        return
+    let n = 0
+    for a in parse_catalog(body):
+        let have = installed_version(a.id)
+        if have == nil or have == a.version or a.version == "":
+            continue
+        log("update " .. a.id .. " " .. have .. " -> " .. a.version)
+        try:
+            fs.remove(PROG)
+        catch e1:
+            let ig = 1
+        try:
+            if exists("/system/linuxpack"):
+                fs.write_file(PROG, "running 0 0 0 0 starting\n")
+        catch e2:
+            let ig2 = 1
+        let pid = _cos.spawn(INSTALLER, [base .. a.id .. "/"])
+        if pid <= 0:
+            log("installer could not start")
+            break
+        let ok = wait_install(pid)
+        if ok and installed_version(a.id) == a.version:
+            log(a.id .. " updated")
+            n += 1
+        else:
+            log(a.id .. " failed: " .. (read_text(PROG) or ""))
+            break
+    log("done, " .. to_string(n) .. " app(s) updated")
+    fs.remove(LOCK)
+
+try:
+    main()
+catch e:
+    log("error: " .. to_string(e))
+    try:
+        fs.remove(LOCK)
+    catch e3:
+        let ig3 = 1

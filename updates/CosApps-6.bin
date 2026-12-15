@@ -426,7 +426,28 @@ let list = gui.scroll(col, 760, 400)
 status = gui.label("")
 status.dim = true
 set_status(tr("Loading the list of apps...", "アプリ一覧を読み込んでいます..."))
-let head = gui.row([title, gui.spacer(), search], 8, 10)
+# automatic updates of installed apps: /system/apps/autoupdate.txt ("off" disables; no file = on). Works through CosAppsAuto.sp, started by cosupdate poll.
+func auto_on():
+    let t = read_text("/system/apps/autoupdate.txt")
+    return not (t != nil and t.trim() == "off")
+func auto_label():
+    return tr("Auto update: ", "自動更新: ") .. (tr("On", "オン") if auto_on() else tr("Off", "オフ"))
+let auto_btn = gui.button(auto_label() .. "  ", nil)
+func on_auto(w):
+    try:
+        let now_on = auto_on()
+        if not exists("/system/apps"):
+            fs.make_dir("/system/apps")
+        if exists("/system/apps/autoupdate.txt"):
+            fs.remove("/system/apps/autoupdate.txt")
+        fs.write_file("/system/apps/autoupdate.txt", "off\n" if now_on else "on\n")
+        auto_btn.text = auto_label()
+        auto_btn.dirty()
+        set_status(tr("Automatic updates are now ", "自動更新を") .. (tr("on", "オン") if auto_on() else tr("off", "オフ")) .. tr(".", "にしました。"))
+    catch e:
+        report_error("auto", e)
+auto_btn.on_click = on_auto
+let head = gui.row([title, gui.spacer(), auto_btn, search], 8, 10)
 let foot = gui.row([status, Pump()], 8, 6)
 list.flex = 1
 app.fill(gui.column([head, list, foot], 0, 0))
