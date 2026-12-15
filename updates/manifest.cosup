@@ -1,10 +1,10 @@
 COSUP 1
 channel stable
-serial 1797258826
-issued 1797258826
-expires 1801146826
+serial 1797317334
+issued 1797317334
+expires 1801205334
 keyset-epoch 1
-os version=4.1.1-r49 notes=C-OS_4.1.1,_Sprint_updated,_Local_AI_app,_Linux_compat_and_GL_fixes
+os version=4.1.1-r50 notes=Local_AI_runtime_delivered_by_update_(offline_install),_Local_AI_app_update
 item name=Terminal version=14 path=/bin/Terminal.c-os sha256=3e710466cc518c35b3f566b65f534c0a35b9042e3c8186b0e7de181655396308 size=396920 file=Terminal-14.bin
 item name=Files version=15 path=/bin/files.c-os sha256=58a7a60701f0c2ac81e3a13b52ff19450fb1b4ee1bf17ebaf7cfa40f3ca68fbc size=409352 file=Files-15.bin
 item name=Py2C version=12 path=/bin/Py2C.c-os sha256=28585921197e0ecbcdf3ceeefb0f190091e07e67610d5fe4bab23672c380aa20 size=828832 file=Py2C-12.bin
@@ -22,8 +22,10 @@ item name=Sprint version=8 path=/bin/sprint.c-os sha256=daeda0310da3d2a9350761e6
 item name=CosApps version=5 path=/apps/cosapps/CosApps.sp sha256=0f46025e349b295d120856b789070152149f2053397a3728b1bad906fe93d9dc size=15015 file=CosApps-5.bin
 item name=Launcher version=1 path=/apps/launcher/Launcher.sp sha256=e2b69f5a42c86403188c45b0d08412c9f327d7f6c933b9ccc42c36f04b52e539 size=12067 file=Launcher-1.bin
 item name=LinuxInstall version=10 path=/apps/linux/LinuxInstall.c-os sha256=bf734635db5c73e86d8657946df63c5726005578e2585891706690cad9298d23 size=129744 file=LinuxInstall-10.bin
-kernel serial=1797258374 sha256=c716019c690549299a0df829c7a319ae984e4d759b64dc0b506572db05d42d94 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
+item name=LocalAI version=1 path=/apps/localai/LocalAI.c-os sha256=64f694e4224039ad23f1e72fee8ece38de1d73e8e98439b712abcb106100f1e9 size=210592 file=LocalAI-1.bin
+item name=LocalAIRuntime1 version=1 path=/apps/localai/runtime/part1 sha256=236d61fbd403ecbbcf44600f1539128e28d27d449aa9012f8abd5e5da041f163 size=9437184 file=LocalAIRuntime1-1.bin
+item name=LocalAIRuntime2 version=1 path=/apps/localai/runtime/part2 sha256=2ece826c5ad3b8f5ae352272cad9f073d2b8bd81674e165d208be41f78c92dc3 size=8667933 file=LocalAIRuntime2-1.bin
+kernel serial=1797258374 sha256=0fbeec7ae339dd3f46e3b206fbc9ae53e543babfbe5f4a6fcfa16c11a653e987 size=40210548 parts=5 file=Kernel-1797258374 label=4.1.1-r49
 --SIG--
-037a482e07bf48167299121f4c917605eed9b077820e81b49567ff72ad627e098cae521034f6b8dee7ad0388e7baa6d53ef49ab62b09eeb7169b2bd5a0f50461
---SIG2-- u1 c10544f462a2e7af25baaa94ccb51671ecd0222e5121aa91b8ebc2d0e38945808bd88fa26a21f2efac8f9a39681c5642c00b8d6ea3e5947b323946f2d78c27a3
---SIG2-- u2 bc197fab8eba260d70d9b41e8cbec3c27a152fcb6c0efafc0e252bd4bb8756a2c8ab0071aad8a2bb0d05445b04152c943222e1bff8d20b064cdee362f5e90bef
+cca2b7fad03bdd524534b744a44dc201e0a2471d0333ec62f9d290fbb032ca008bf90f229cab5d5e7cf2792f013ee3080883e3ceb148d127108b2002e212c7e5
+--SIG2-- u1 f4ed92181874e52fe9cb3534dd792bf0f34f0bd52770c6f1ba2671454865eb32acfa1ffe0210b7d6533865d4710be31b10e3a077975a55397cb808d2e9ce4ad4
